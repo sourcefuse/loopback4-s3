@@ -1,3 +1,131 @@
+## Release [v12.0.0](https://github.com/sourcefuse/loopback4-s3/compare/v11.0.0..v12.0.0) December 14, 2026
+Welcome to the December 14, 2026 release of loopback4-s3. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-s3/issues/296) :- [chore(deps)!: compile with typescript 7 and support node 26 ](https://github.com/sourcefuse/loopback4-s3/commit/6407c9d29510707ec395bd4828ce4c214a8ad45d) was commited on December 11, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * chore(deps): compile with typescript 7 and support node 26
+      
+      - move dev tooling to @loopback/build 13, testlab 9 and eslint-config 17,
+      
+      - @types/node 22 and typescript-eslint ~8.72.2. lb-tsc runs on @typescript/native
+      
+      - 7.0.2, with typescript aliased to
+      
+      - @typescript/typescript6 for eslint. add node 26 to engines and the ci matrix,
+      
+      - and ignore src/release_notes in eslint. the loopback 7 runtime and aws sdk
+      
+      - versions are unchanged.
+      
+      - GH-296
+      
+      - BREAKING CHANGE: Yes
+      
+      - * fix(deps): fix trivy
+      
+      - relock cross-spawn to 7.1.2 to clear CVE-2026-137199, -137197 and -137198.
+      
+      - GH-296
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-s3/issues/Refs 293) :- [fix(deps): override glob, minimatch and hyperid and move nyc to 18 ](https://github.com/sourcefuse/loopback4-s3/commit/a84e21bc46143efa2336a03282dbc2fc1430450c) was commited on November 19, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * fix(deps): override glob, minimatch and hyperid and move nyc to 18
+      
+      - Clears the Vantage trivy findings for glob and minimatch, plus uuid.
+      
+      - - overrides: glob ^14.0.2, minimatch ^11.0.1, hyperid ^4.0.0
+      
+      - - nyc ^17.1.0 -&gt; ^18.0.0: nyc 17 calls promisify(require(&#39;glob&#39;)) and breaks on
+      
+      - glob 14
+      
+      - Closes GH-293
+      
+      - * fix(deps): limit the glob and minimatch overrides to the affected ranges
+      
+      - The flat glob and minimatch overrides also reached packages that never asked
+      
+      - for those versions. commitizen was forced onto glob 14, which has no default
+      
+      - export, so git cz failed
+      
+      - (the prepare-commit-msg hook hides the error).
+      
+      - - glob@&gt;=9 and minimatch@&gt;=7 selector keys replace the flat keys (same target
+      
+      - versions)
+      
+      - - the keys match the advisory ranges, so commitizen and yamljs keep glob 7.2.3
+      
+      - - eslint and its helpers keep minimatch 3.1.5, filelist keeps 5.1.9
+      
+      - - mocha, rimraf, nyc, boot, build, juggler and typescript-estree move to glob
+      
+      - 14 or minimatch 11
+      
+      - Refs GH-293
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-s3/issues/Refs 0) :- [docs(chore): point developing guide link to this repo&#39;s DEVELOPING.md ](https://github.com/sourcefuse/loopback4-s3/commit/061fa2987fe7355ab34281ec8c92e8c8cb34f4b2) was commited on October 30, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * docs(chore): point developing guide link to this repo&#39;s DEVELOPING.md
+      
+      - - replace the Developing section link in README.md and docs/README.md
+      
+      - - the link now points to this repo&#39;s own DEVELOPING.md
+      
+      - Refs GH-0
+      
+      - * fix(deps): bump brace-expansion and msgpack5 to resolve trivy vulnerabilities
+      
+      - - bump brace-expansion 1.1.18 to 1.1.21 (CVE-2026-102276)
+      
+      - - bump brace-expansion 5.0.9 to 5.0.12 (CVE-2026-102278)
+      
+      - - bump msgpack5 6.0.2 to 6.1.0 (CVE-2026-107300, CVE-2026-107302)
+      
+      - Refs GH-0
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-s3/issues/280) :- [fix(ci-cd): bump github actions to node 24 runtimes ](https://github.com/sourcefuse/loopback4-s3/commit/959d7fa0b29ceaa3c28f468df7a27a35936ab477) was commited on August 26, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * fix(ci-cd): bump github actions to node 24 runtimes
+      
+      - - bump actions/checkout from v4 to v5 in main.yaml, release.yaml,
+      
+      -  sync-docs.yaml (both checkout steps) and trivy.yaml
+      
+      - - bump actions/setup-node from v4 to v5 in main.yaml and release.yaml
+      
+      - - set release.yaml node-version from &#39;22&#39; to &#39;24&#39;
+      
+      - - drop the stale &#34;UPDATED to v4&#34; trailing comment in release.yaml
+      
+      - - keep the main.yaml CI matrix at [22, 24] so node 22 coverage is retained
+      
+      - - leave the SHA-pinned aquasecurity/trivy-action untouched
+      
+      - clears the &#34;Node.js 20 is deprecated&#34; GitHub Actions annotation, since 
+      
+      - checkout@v4 and setup-node@v4 declare using: node20 while the v5 majors declare
+      
+      - using: node24.
+      
+      - GH-280
+      
+      - * fix(deps): fix trivy
+      
+      - Regenerate package-lock.json from scratch and apply npm audit fix to clear 
+      
+      - vulnerabilities reported by the Trivy scan.
+      
+      - GH-280
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v11.0.0](https://github.com/sourcefuse/loopback4-s3/compare/v10.1.0..v11.0.0) June 16, 2026
 Welcome to the June 16, 2026 release of loopback4-s3. There are many updates in this version that we hope you will like, the key highlights include:
 
