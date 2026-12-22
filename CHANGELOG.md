@@ -1,3 +1,24 @@
+## Release [v12.1.0](https://github.com/sourcefuse/loopback4-s3/compare/v12.0.0..v12.1.0) December 22, 2026
+Welcome to the December 22, 2026 release of loopback4-s3. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-s3/issues/298) :- [feat(deps): move to loopback 8 ](https://github.com/sourcefuse/loopback4-s3/commit/8c3a5b2f3c0411fd9cde495a82d13fa6aa1e8b33) was commited on December 21, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - Bump @loopback/core to ^8.0.0, @loopback/boot and @loopback/context to
+      
+      - ^9.0.0, and the dev-only @loopback/rest and @loopback/rest-explorer to
+      
+      - ^16.0.0 and ^9.0.0. Add dev-tree overrides for @loopback/core,
+      
+      - @loopback/rest and @loopback/repository because LoopBack 8 packages still 
+      
+      - declare LoopBack 7 peer ranges.
+      
+      - GH-298
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v12.0.0](https://github.com/sourcefuse/loopback4-s3/compare/v11.0.0..v12.0.0) December 14, 2026
 Welcome to the December 14, 2026 release of loopback4-s3. There are many updates in this version that we hope you will like, the key highlights include:
 
